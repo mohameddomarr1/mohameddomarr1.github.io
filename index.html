@@ -114,7 +114,20 @@ nav {
     max-width: 800px;
     animation: appear 1s ease;
 }
+.profile-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #a855f7;
+    margin: 25px auto;
+}
 
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .tag {
     display: inline-block;
     color: #c4aaff;
@@ -413,6 +426,9 @@ footer {
 
 <section class="hero container" id="home">
     <div class="hero-content">
+        <div class="profile-photo">
+    <img src="profile.jpeg" alt="Mohamed Omar">
+</div>
         <div class="tag">✦ Welcome to my portfolio</div>
 
         <h1>
