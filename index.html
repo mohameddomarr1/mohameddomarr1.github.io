@@ -2,209 +2,574 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed Omar | Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Omar | Developer Portfolio</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #0b0b14;
-            color: white;
-        }
+<style>
+:root {
+    --bg: #080810;
+    --card: #11111d;
+    --purple: #9b6dff;
+    --text: #f5f3ff;
+    --muted: #a09caf;
+    --border: rgba(255,255,255,0.09);
+}
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 10%;
-            background: #11111d;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #a78bfa;
-        }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.7;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-            transition: 0.3s;
-        }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        nav a:hover {
-            color: #a78bfa;
-        }
+.container {
+    width: 85%;
+    max-width: 1150px;
+    margin: auto;
+}
 
-        .hero {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 30px;
-        }
+/* NAVBAR */
 
-        .hero h1 {
-            font-size: 55px;
-            margin-bottom: 20px;
-        }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,8,16,0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
 
-        .hero h1 span {
-            color: #a78bfa;
-        }
+nav {
+    height: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .hero p {
-            color: #aaa;
-            font-size: 19px;
-            line-height: 1.7;
-        }
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+}
 
-        .btn {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 14px 30px;
-            background: #8b5cf6;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
+.logo span {
+    color: var(--purple);
+}
 
-        .btn:hover {
-            background: #6d28d9;
-            transform: translateY(-3px);
-        }
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
 
-        section {
-            padding: 80px 10%;
-            text-align: center;
-        }
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
 
-        section h2 {
-            font-size: 35px;
-            margin-bottom: 30px;
-            color: #a78bfa;
-        }
+.nav-links a:hover {
+    color: var(--purple);
+}
 
-        section p {
-            color: #bbb;
-            line-height: 1.8;
-        }
+/* HERO */
 
-        .skills {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
 
-        .skill {
-            background: #191927;
-            border: 1px solid #39304e;
-            padding: 18px 30px;
-            border-radius: 10px;
-            color: #c4b5fd;
-        }
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: var(--purple);
+    filter: blur(180px);
+    opacity: .17;
+    top: 10%;
+    right: 5%;
+    pointer-events: none;
+}
 
-        .project {
-            background: #191927;
-            padding: 30px;
-            border-radius: 12px;
-            max-width: 500px;
-            margin: auto;
-            border: 1px solid #39304e;
-        }
+.hero-content {
+    position: relative;
+    max-width: 800px;
+    animation: appear 1s ease;
+}
 
-        footer {
-            background: #11111d;
-            padding: 25px;
-            text-align: center;
-            color: #888;
-        }
+.tag {
+    display: inline-block;
+    color: #c4aaff;
+    border: 1px solid rgba(155,109,255,.4);
+    background: rgba(155,109,255,.08);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
 
-            nav a {
-                margin: 0 7px;
-            }
+.hero h1 span {
+    color: var(--purple);
+}
 
-            .hero h1 {
-                font-size: 38px;
-            }
-        }
-    </style>
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 600px;
+    margin-top: 25px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--purple);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #8050ed;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(155,109,255,.25);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 100px 0;
+}
+
+.section-label {
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin: 12px 0 45px;
+}
+
+/* ABOUT */
+
+.about-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 40px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.about-box p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+    gap: 18px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px 15px;
+    border-radius: 14px;
+    text-align: center;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-6px);
+    background: #191529;
+}
+
+.skill-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.skill-card h3 {
+    font-size: 15px;
+}
+
+.skill-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+}
+
+.project-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.project-status {
+    display: inline-block;
+    font-size: 11px;
+    color: #c4aaff;
+    background: rgba(155,109,255,.12);
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    text-align: center;
+    background: linear-gradient(135deg,#171128,#10101a);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 55px 20px;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+    .container {
+        width: 90%;
+    }
+
+    nav {
+        height: auto;
+        padding: 20px 0;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .about-box {
+        padding: 25px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">Mohamed Omar.</div>
+<header>
+    <nav class="container">
+        <a href="#home" class="logo">Mohamed<span>.</span></a>
 
-        <nav>
+        <div class="nav-links">
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
-        </nav>
-    </header>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
 
-    <div class="hero" id="home">
-        <h1>Hello, I'm <span>Mohamed Omar</span></h1>
+<main>
+
+<section class="hero container" id="home">
+    <div class="hero-content">
+        <div class="tag">✦ Welcome to my portfolio</div>
+
+        <h1>
+            Hi, I'm <span>Mohamed Omar.</span><br>
+            Future Developer.
+        </h1>
+
         <p>
-            Computer Science Student<br>
-            Beginner Developer | Future Software Engineer
+            Computer Science Student passionate about
+            programming, technology, and building creative
+            digital experiences.
         </p>
-        <a href="#about" class="btn">Explore My Portfolio</a>
+
+        <div class="buttons">
+            <a href="#projects" class="btn btn-primary">
+                Explore My Work →
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Contact Me
+            </a>
+        </div>
     </div>
+</section>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            I'm a Computer Science student passionate about
-            technology, programming, and software development.
-            I'm currently learning new skills and building
-            projects to improve my experience.
-        </p>
-    </section>
+<section id="about">
+    <div class="container">
+        <div class="section-label">Get to know me</div>
+        <h2 class="section-title">About Me</h2>
 
-    <section id="skills">
-        <h2>My Skills</h2>
-        <div class="skills">
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">JavaScript</div>
-            <div class="skill">C++</div>
-            <div class="skill">Problem Solving</div>
+        <div class="about-box">
+            <p>
+                Hello! I'm Mohamed Omar, a Computer Science student
+                interested in software development and technology.
+
+                I'm currently learning programming and improving
+                my technical skills through practical projects.
+
+                My goal is to become a professional software
+                developer and create useful applications
+                that solve real-world problems.
+            </p>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="projects">
-        <h2>My Projects</h2>
-        <div class="project">
-            <h3>My Personal Portfolio</h3>
-            <p>A personal website to showcase my skills,
-            projects, and learning journey.</p>
+<section id="skills">
+    <div class="container">
+        <div class="section-label">What I'm learning</div>
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <h3>HTML</h3>
+                <p>Web Structure</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h3>CSS</h3>
+                <p>Web Design</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>Programming</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h3>C++</h3>
+                <p>Programming Basics</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🔧</div>
+                <h3>GitHub</h3>
+                <p>Version Control</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🧠</div>
+                <h3>Problem Solving</h3>
+                <p>Logical Thinking</p>
+            </div>
+
         </div>
-    </section>
+    </div>
+</section>
 
-    <footer>
-        <p>© 2026 Mohamed Omar. All Rights Reserved.</p>
-    </footer>
+<section id="projects">
+    <div class="container">
+        <div class="section-label">What I've built</div>
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-icon">🗑️</div>
+                <h3>Smart Trash Bin</h3>
+                <p>
+                    An Arduino-based smart bin project designed
+                    to automate waste bin operation using
+                    electronic components and a servo motor.
+                </p>
+                <span class="project-status">University Project</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-icon">🌐</div>
+                <h3>Personal Portfolio</h3>
+                <p>
+                    A responsive personal website built with
+                    HTML and CSS to showcase my skills,
+                    projects, and learning journey.
+                </p>
+                <span class="project-status">Published</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <div class="contact-box">
+            <div class="section-label">Get in touch</div>
+            <h2 class="section-title">Let's Connect!</h2>
+
+            <p>
+                Feel free to explore my work and connect with me.
+            </p>
+
+            <div class="social-links">
+                <a class="btn btn-primary"
+                   href="https://github.com/mohamedomar1"
+                   target="_blank">
+                    GitHub ↗
+                </a>
+
+                <a class="btn btn-outline"
+                   href="mailto:">
+                    Email Me
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 Mohamed Omar. Built with HTML & CSS.
+</footer>
 
 </body>
 </html>
